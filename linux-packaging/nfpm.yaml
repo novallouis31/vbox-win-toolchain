@@ -1,0 +1,70 @@
+name: virtualbox
+arch: amd64
+platform: linux
+version: "7.2.97"
+release: "1"
+section: contrib/misc
+priority: optional
+maintainer: Louis Noval <louis@local>
+vendor: VirtualBox Lab
+homepage: https://www.virtualbox.org
+license: GPL-3.0-only
+description: |
+  VirtualBox - hyperviseur x86 (build de laboratoire).
+  Ce paquet installe VirtualBox dans /opt/VirtualBox. Les modules noyau
+  (vboxdrv, vboxnetflt, vboxnetadp) sont compiles a l'installation si
+  gcc, make et les en-tetes du noyau sont disponibles.
+depends:
+  - libc6
+  - libstdc++6
+  - zlib1g
+recommends:
+  - gcc
+  - make
+  - linux-headers-generic
+contents:
+  - src: /tmp/vbx/payload
+    dst: /opt/VirtualBox
+  - src: /opt/VirtualBox/VBox.sh
+    dst: /usr/bin/VirtualBox
+    type: symlink
+  - src: /opt/VirtualBox/VBox.sh
+    dst: /usr/bin/VirtualBoxVM
+    type: symlink
+  - src: /opt/VirtualBox/VBox.sh
+    dst: /usr/bin/VBoxManage
+    type: symlink
+  - src: /opt/VirtualBox/VBox.sh
+    dst: /usr/bin/VBoxSDL
+    type: symlink
+  - src: /opt/VirtualBox/VBox.sh
+    dst: /usr/bin/VBoxVRDP
+    type: symlink
+  - src: /opt/VirtualBox/VBox.sh
+    dst: /usr/bin/VBoxHeadless
+    type: symlink
+  - src: /opt/VirtualBox/VBox.sh
+    dst: /usr/bin/VBoxBalloonCtrl
+    type: symlink
+  - src: /opt/VirtualBox/VBox.sh
+    dst: /usr/bin/VBoxBugReport
+    type: symlink
+  - src: /opt/VirtualBox/VBox.sh
+    dst: /usr/bin/VBoxAutostart
+    type: symlink
+  - src: /opt/VirtualBox/vbox-img
+    dst: /usr/bin/vbox-img
+    type: symlink
+  - src: /opt/VirtualBox/vboxdrv.sh
+    dst: /sbin/rcvboxdrv
+    type: symlink
+scripts:
+  postinstall: /tmp/vbx/postinst.sh
+  preremove: /tmp/vbx/prerm.sh
+  postremove: /tmp/vbx/postrm.sh
+overrides:
+  rpm:
+    depends:
+      - glibc
+      - libstdc++
+      - zlib

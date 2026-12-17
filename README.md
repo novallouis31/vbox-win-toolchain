@@ -36,3 +36,11 @@ Le MSI est produit dans `C:\virtualbox\out\win.amd64\release\bin\`.
 - Le build de test utilise `LocalConfig.kmk` (non versionné) pour les réglages locaux : langues limitées à `en_US`, durcissement désactivé, chemins d'outils sans espaces, signature de test.
 - La documentation de la chaîne CI/CD complète se trouve dans `ci/README.md` du dépôt VirtualBox.
 - Signature : `VBOX_SIGNING_MODE=test` avec un certificat auto-signé - un installeur de distribution exigerait les certificats Oracle.
+
+## Packaging Linux
+
+Le dossier `linux-packaging/` contient la definition nfpm (`nfpm.yaml`) et les scripts de maintenance (postinst/prerm/postrm) utilises pour produire les paquets `.deb` et `.rpm` a partir du payload de l'installeur `.run` :
+
+```n/tmp/nfpm package -f nfpm.yaml -p deb -t VirtualBox-7.2.97_amd64.deb
+/tmp/nfpm package -f nfpm.yaml -p rpm -t VirtualBox-7.2.97-1.x86_64.rpm
+```n
