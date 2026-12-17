@@ -1,0 +1,9 @@
+# Installeurs téléchargés (re-générés par Get-Toolchain.ps1)
+packages/
+
+# Outils extraits
+make/
+openssh/
+
+# Artefacts de build
+out/
